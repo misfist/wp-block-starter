@@ -25,7 +25,7 @@ yarn start   # Watch and rebuild while developing
 
 ## Sass Utilities
 
-The SCSS reads colors, spacing and fonts from `theme.json` through the functions in `wp-block-sass-utilities`:
+The SCSS reads colors, spacing and fonts from `theme.json` through the functions in [`wp-block-sass-utilities`](https://github.com/misfist/wp-block-sass-utilities):
 
 ```scss
 @use 'config' as *;
@@ -100,7 +100,7 @@ build/                 Compiled output, created by yarn build.
 
 `base` and `contrast` start out the same as white and black. A site that wants other colors changes those two values.
 
-The text color on each background comes from the pairs in `wp-block-sass-utilities`, which assume the order above. The default pairs also give `black` white text and `white` black text. A site whose accents run in another order sets `$color-pairs` itself. See the utilities' README.
+The text color on each background comes from the pairs in `wp-block-sass-utilities`, which assume the order above. The default pairs also give `black` white text and `white` black text. A site whose accents run in another order sets `$color-pairs` itself. See the [utilities' README](https://github.com/misfist/wp-block-sass-utilities#readme).
 
 ## Creating a New Theme
 
