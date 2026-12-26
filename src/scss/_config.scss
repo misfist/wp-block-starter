@@ -1,0 +1,10 @@
+// The Sass utilities, forwarded so that every partial loads them from one
+// place with `@use 'config' as *;`.
+//
+// Configuration goes here, on the @forward. Sass allows configuring a module
+// only the first time it loads, and the entry files load this file first:
+//
+// @forward 'wp-block-sass-utilities/config' with (
+//   $breakpoints: ( sm: 600px, md: 782px, lg: 1200px )
+// );
+@forward 'wp-block-sass-utilities/config';

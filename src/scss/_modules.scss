@@ -1,0 +1,39 @@
+@use 'config' as *;
+
+/* Accessibility */
+
+/* Text meant only for screen readers. */
+.screen-reader-text {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border-width: 0;
+
+	&:focus {
+		z-index: 100000; /* Above the WordPress toolbar. */
+		display: block;
+		width: auto;
+		height: auto;
+		padding: spacing(30) spacing(40);
+		margin: 0;
+		clip: auto;
+		clip-path: none;
+		background-color: color('accent-6');
+		color: color('accent-1');
+		font-size: font-size('small');
+		font-weight: bold;
+		text-decoration: none;
+		top: spacing(20);
+		left: spacing(20);
+	}
+}
+
+/* Do not show the outline on the skip link target. */
+#content[tabindex="-1"]:focus {
+	outline: 0;
+}

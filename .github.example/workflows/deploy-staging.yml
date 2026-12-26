@@ -1,0 +1,43 @@
+# Copy the .github.example folder to .github and commit it to enable this workflow.
+#
+# Secrets to create in the GitHub repository:
+#   SSH_KEY              Private key used to connect to the server
+#   SSH_PORT             SSH port
+#   SSH_HOST             Server host name
+#   SSH_USER             SSH user name
+#   STAGING_DEPLOY_PATH  Absolute path of the theme folder on the staging server
+
+name: Deploy to Staging
+
+on:
+  push:
+    branches:
+      - staging
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up SSH
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.SSH_KEY }}" > ~/.ssh/id_rsa
+          chmod 600 ~/.ssh/id_rsa
+          ssh-keyscan -H -p ${{ secrets.SSH_PORT }} ${{ secrets.SSH_HOST }} >> ~/.ssh/known_hosts
+
+      - name: Deploy via rsync
+        run: |
+          rsync -avz -e 'ssh -p ${{ secrets.SSH_PORT }}' --include='vendor/' \
+            --filter=':- .gitignore' \
+            --exclude='.git' \
+            --exclude='.github' \
+            --exclude='.github.example' \
+            --exclude='src' \
+            --exclude='*.config.js' \
+            --exclude='package*.json' \
+            --exclude='*.lock' \
+            ./ ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:${{ secrets.STAGING_DEPLOY_PATH }}

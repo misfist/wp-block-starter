@@ -1,0 +1,9 @@
+@use '../config' as *;
+
+.wp-block-post-template {
+	display: grid;
+	gap: spacing(50);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}

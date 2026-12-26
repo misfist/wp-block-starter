@@ -1,0 +1,18 @@
+{
+	"name": "block-starter",
+	"version": "0.1.0",
+	"description": "A starter block theme",
+	"license": "GPL-2.0-or-later",
+	"scripts": {
+		"build": "wp-scripts build --experimental-modules",
+		"start": "wp-scripts start --experimental-modules",
+		"lint:css": "wp-scripts lint-style",
+		"lint:js": "wp-scripts lint-js",
+		"version": "node scripts/version.js"
+	},
+	"devDependencies": {
+		"@wordpress/scripts": "^30.0.0",
+		"wp-block-sass-utilities": "git+ssh://git@github.com/misfist/wp-block-sass-utilities.git#0.2.2",
+		"sass":"sass@>=1.33.0"
+	}
+}

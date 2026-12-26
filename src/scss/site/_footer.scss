@@ -1,0 +1,18 @@
+@use '../config' as *;
+
+.site-footer {
+	margin-top: spacing(70);
+	padding-top: spacing(60);
+	padding-bottom: spacing(60);
+	background-color: color('contrast');
+	color: color(pair('contrast'));
+
+	a {
+		color: color(pair('contrast'));
+
+		&:hover,
+		&:focus {
+			color: color('accent-5');
+		}
+	}
+}

@@ -1,0 +1,23 @@
+@use 'config' as *;
+
+/* Base */
+
+body {
+	background-color: color('base');
+}
+
+hr {
+	border: 0;
+	border-top: 1px solid color('accent-5');
+}
+
+/* Lists */
+
+ul,
+ol {
+	margin: 0 0 spacing(40) spacing(50);
+}
+
+/* Text color for each background color in the palette. */
+
+@include background-classes;

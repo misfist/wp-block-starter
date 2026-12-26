@@ -1,0 +1,8 @@
+// Load the utilities first, with the same configuration as index.scss.
+@use "scss/config";
+
+@use "scss/typography";
+@use "scss/elements";
+@use "scss/blocks/blocks";
+@use "scss/navigation";
+@use "scss/site/site";

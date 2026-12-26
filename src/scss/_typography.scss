@@ -1,0 +1,45 @@
+@use 'config' as *;
+
+/* Base */
+
+body {
+	-webkit-font-smoothing: antialiased;
+	text-rendering: optimizeLegibility;
+}
+
+body,
+button,
+input,
+select,
+optgroup,
+textarea {
+	color: color('contrast');
+	font-family: font('body');
+	font-size: font-size('normal');
+	line-height: line-height('normal');
+}
+
+/* Headings */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	clear: both;
+	font-family: font('heading');
+	line-height: line-height('small');
+}
+
+h1 {
+	font-size: font-size('xx-large');
+}
+
+h2 {
+	font-size: font-size('x-large');
+}
+
+h3 {
+	font-size: font-size('large');
+}

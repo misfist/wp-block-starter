@@ -1,0 +1,13 @@
+/* Embeds */
+
+/* Make sure embeds and iframes fit their containers. */
+embed,
+iframe,
+object {
+	max-width: 100%;
+}
+
+/* Make sure the logo link wraps around the logo image. */
+.custom-logo-link {
+	display: block;
+}

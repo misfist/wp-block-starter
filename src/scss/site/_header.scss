@@ -1,0 +1,22 @@
+@use '../config' as *;
+
+.site-header {
+	border-bottom: 1px solid color('contrast');
+
+	&__container {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding-top: spacing(40);
+		padding-bottom: spacing(40);
+	}
+
+	.site-branding {
+		margin-left: 0 !important;
+	}
+
+	.wp-block-navigation {
+		margin-top: 0;
+		margin-right: 0 !important;
+	}
+}
